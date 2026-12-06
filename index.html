@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Web Development — Создание сайтов</title>
-  <meta name="yandex-verification" content="<meta name="yandex-verification" content="b7017781bc5b2e8c" />" />
+  <meta name="yandex-verification" content="ВСТАВЬ_СЮДА_КОД_ИЗ_ЯНДЕКСА" />
   <meta name="description" content="Создаю быстрые и современные сайты на коде и Tilda — от идеи до запуска за 2–7 дней. Адаптация под смартфоны, чистый дизайн и честные цены. Заходите посмотреть работы!" />
   <meta property="og:title" content="Web Development — Создание сайтов на коде и Tilda" />
   <meta property="og:description" content="Современные сайты-визитки и лендинги в стиле минимализм. Быстрая загрузка, адаптив под телефоны и расчёт бюджета прямо на сайте." />
@@ -55,13 +55,16 @@
     html {
       scroll-behavior: smooth;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: 'cv11', 'ss03';
+      text-rendering: optimizeLegibility;
       color: var(--text);
       background: var(--bg);
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.6;
     }
 
@@ -77,9 +80,14 @@
       text-wrap: balance;
     }
 
+    .service-price, .calc-total, .step-num, .hero-stat b {
+      font-variant-numeric: tabular-nums;
+    }
+
     a {
       color: inherit;
       text-decoration: none;
+      touch-action: manipulation;
     }
 
     button {
@@ -87,6 +95,7 @@
       cursor: pointer;
       border: none;
       background: none;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -118,7 +127,30 @@
       transition: width 0.08s linear;
     }
 
+    #scroll-progress::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin-top: -4.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent), 0 0 14px 3px rgba(37, 99, 235, 0.55);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    #scroll-progress.on::after {
+      opacity: 1;
+    }
+
     /* Шапка */
+    @keyframes headerIn {
+      from { opacity: 0; transform: translateY(-14px); }
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -128,6 +160,7 @@
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       transition: box-shadow 0.3s ease, background 0.3s ease;
+      animation: headerIn 0.8s var(--ease-out) both;
     }
 
     header.scrolled {
@@ -150,6 +183,17 @@
       font-weight: 700;
       font-size: 16px;
       letter-spacing: -0.02em;
+    }
+
+    .brand svg {
+      flex-shrink: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (hover: hover) {
+      .brand:hover svg {
+        transform: rotate(-8deg) scale(1.07);
+      }
     }
 
     .brand-sub {
@@ -216,7 +260,7 @@
       padding: 12px 20px;
       white-space: nowrap;
       will-change: transform;
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.28s ease,
                   background-color 0.22s ease,
                   border-color 0.22s ease;
@@ -227,21 +271,9 @@
       color: #ffffff;
     }
 
-    .btn-primary:hover {
-      background: #1e293b;
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.34);
-    }
-
     .btn-accent {
       background: var(--accent);
       color: #ffffff;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.44);
     }
 
     .btn-outline {
@@ -250,17 +282,32 @@
       border: 1px solid var(--border-strong);
     }
 
-    .btn-outline:hover {
-      border-color: var(--text);
-      background: var(--bg-soft);
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.14);
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background: #1e293b;
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.34);
+      }
+
+      .btn-accent:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.44);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--text);
+        background: var(--bg-soft);
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.14);
+      }
     }
 
     .btn:active {
-      transform: translateY(0) scale(0.97);
+      transform: translateY(0) scale(0.97) !important;
     }
 
+    /* Бургер с плавным превращением в крестик */
     .burger-btn {
       display: none;
       width: 42px;
@@ -270,23 +317,67 @@
       background: #ffffff;
       align-items: center;
       justify-content: center;
+      flex-direction: column;
+      gap: 5px;
       color: var(--text);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
+    .burger-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.28s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .burger-btn.open {
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
+    }
+
+    .burger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .burger-btn.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .burger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Плавное мобильное меню */
     .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding: 14px 20px 22px;
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease-out), border-color 0.25s ease;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12);
+      border-bottom: 1px solid transparent;
     }
 
     .mobile-menu.open {
+      grid-template-rows: 1fr;
+      border-bottom-color: var(--border);
+      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.14);
+    }
+
+    .mobile-menu-inner {
+      overflow: hidden;
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 20px;
+      transition: padding 0.32s var(--ease-out);
+    }
+
+    .mobile-menu.open .mobile-menu-inner {
+      padding: 12px 20px 20px;
     }
 
     .mobile-menu a {
@@ -295,10 +386,23 @@
       font-weight: 600;
       font-size: 15px;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.18s ease;
     }
 
     .mobile-menu a:active {
       background: var(--bg-soft);
+    }
+
+    .mobile-menu-cta {
+      margin-top: 8px;
+      background: var(--text);
+      color: #ffffff !important;
+      justify-content: center !important;
+      padding: 14px 16px !important;
+      border-radius: 14px !important;
     }
 
     /* Секции и заголовки */
@@ -310,6 +414,19 @@
       background: var(--bg-soft);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .section-soft::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(620px circle at 100% 0%, rgba(96, 165, 250, 0.10), transparent 60%),
+        radial-gradient(520px circle at 0% 100%, rgba(167, 139, 250, 0.08), transparent 60%);
     }
 
     .section-tag {
@@ -321,6 +438,23 @@
       text-transform: uppercase;
       margin-bottom: 10px;
       display: inline-block;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 1px;
+      margin-right: 0;
+      vertical-align: middle;
+      background: currentColor;
+      transition: width 0.9s var(--ease-out) 0.25s, margin 0.9s var(--ease-out) 0.25s;
+    }
+
+    .reveal.visible .section-tag::before,
+    .reveal.visible.section-tag::before {
+      width: 26px;
+      margin-right: 10px;
     }
 
     .section-title {
@@ -365,6 +499,22 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.13) 1px, transparent 1.3px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 72% 28%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 72% 28%, #000 0%, transparent 78%);
+      animation: gridFade 1.6s ease both;
+    }
+
+    @keyframes gridFade {
+      from { opacity: 0; }
     }
 
     .hero::before,
@@ -471,16 +621,79 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    /* Hero: мини-статистика */
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      max-width: 540px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .hero-stat span {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* Интерактивная карточка кода в Hero */
     .code-card-wrap {
       perspective: 1000px;
+      position: relative;
+    }
+
+    .float-chip {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: floaty 6s ease-in-out infinite;
+    }
+
+    .float-chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .chip-a { top: -16px; right: -6px; }
+    .chip-b { bottom: -18px; left: -16px; animation-delay: -3s; }
+    .chip-b i { background: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
 
     .code-card {
       background: #0f172a;
+      background-image: linear-gradient(160deg, rgba(96, 165, 250, 0.09), transparent 38%);
       color: #e2e8f0;
       border-radius: var(--radius-lg);
       padding: 24px;
@@ -508,12 +721,14 @@
       pointer-events: none;
     }
 
-    .code-card:hover::after {
-      opacity: 1;
-    }
+    @media (hover: hover) {
+      .code-card:hover::after {
+        opacity: 1;
+      }
 
-    .code-card:hover {
-      box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.32);
+      .code-card:hover {
+        box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.32);
+      }
     }
 
     .code-header {
@@ -551,6 +766,7 @@
       font-size: 13px;
       line-height: 1.7;
       white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .code-body::after {
@@ -573,6 +789,55 @@
     .c-prop { color: #cbd5e1; }
     .c-val { color: #fde68a; }
     .c-com { color: #64748b; }
+
+    /* Бегущая строка технологий */
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 16px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .marquee-item::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.55;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (hover: hover) {
+      .marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+    }
 
     /* Обо мне */
     .about-grid {
@@ -612,13 +877,20 @@
       border: 1px solid var(--border);
       background: #ffffff;
       text-align: left;
-      transition: all 0.2s;
+      position: relative;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .stack-item:hover,
     .stack-item.active {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    @media (hover: hover) {
+      .stack-item:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
     }
 
     .stack-item-title {
@@ -665,12 +937,6 @@
                   box-shadow 0.25s ease;
     }
 
-    .service-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
     .service-icon {
       width: 44px;
       height: 44px;
@@ -684,6 +950,21 @@
       font-weight: 700;
       font-size: 15px;
       margin-bottom: 18px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .service-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .service-card:hover .service-icon {
+        background: var(--accent);
+        color: #ffffff;
+        transform: rotate(-6deg) scale(1.1);
+      }
     }
 
     .service-card h3 {
@@ -741,14 +1022,22 @@
       border: 1px solid var(--border);
       color: var(--text-muted);
       background: #ffffff;
+      position: relative;
       transition: all 0.2s;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
+    .filter-btn.active {
       background: var(--text);
       color: #ffffff;
       border-color: var(--text);
+    }
+
+    @media (hover: hover) {
+      .filter-btn:hover {
+        background: var(--text);
+        color: #ffffff;
+        border-color: var(--text);
+      }
     }
 
     .portfolio-grid {
@@ -770,10 +1059,16 @@
                   box-shadow 0.25s ease;
     }
 
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
+    @media (hover: hover) {
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--border-strong);
+      }
+
+      .project-card:hover .project-visual svg {
+        transform: scale(1.04);
+      }
     }
 
     .project-visual {
@@ -787,15 +1082,25 @@
       position: relative;
     }
 
+    .project-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 80%);
+      mask-image: radial-gradient(circle at 50% 50%, #000, transparent 80%);
+    }
+
     .project-visual svg {
       width: 100%;
       height: 100%;
       max-width: 240px;
+      position: relative;
+      z-index: 1;
       transition: transform 0.35s var(--ease-out);
-    }
-
-    .project-card:hover .project-visual svg {
-      transform: scale(1.04);
     }
 
     .project-body {
@@ -844,12 +1149,12 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .carousel-btn {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       background: #ffffff;
@@ -858,6 +1163,12 @@
       align-items: center;
       justify-content: center;
       color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .carousel-btn:active {
+      background: var(--bg-soft);
+      transform: scale(0.95);
     }
 
     .carousel-dots {
@@ -871,11 +1182,11 @@
       height: 8px;
       border-radius: 999px;
       background: var(--border-strong);
-      transition: all 0.2s;
+      transition: all 0.25s var(--ease-out);
     }
 
     .carousel-dot.active {
-      width: 22px;
+      width: 24px;
       background: var(--accent);
     }
 
@@ -889,27 +1200,30 @@
     /* Этапы работы */
     .steps-tabs-mobile {
       display: none;
-      gap: 8px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #e2e8f0;
       margin-bottom: 16px;
     }
 
     .step-tab-btn {
       flex: 1;
-      padding: 11px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #ffffff;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
       text-align: center;
-      transition: all 0.2s;
+      transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .step-tab-btn.active {
-      background: var(--text);
-      color: #ffffff;
-      border-color: var(--text);
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .steps-grid {
@@ -942,6 +1256,11 @@
     .step-card p {
       font-size: 14px;
       color: var(--text-muted);
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Калькулятор */
@@ -987,15 +1306,18 @@
       font-weight: 500;
       color: var(--text);
       background: #ffffff;
+      position: relative;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
                   border-color 0.2s ease,
                   background-color 0.2s ease,
                   color 0.2s ease;
     }
 
-    .calc-opt:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px) scale(1.03);
+    @media (hover: hover) {
+      .calc-opt:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px) scale(1.03);
+      }
     }
 
     .calc-opt.selected {
@@ -1044,8 +1366,10 @@
       width: 100%;
     }
 
-    .calc-summary .btn:hover {
-      transform: translateY(-2px) scale(1.025);
+    @media (hover: hover) {
+      .calc-summary .btn:hover {
+        transform: translateY(-2px) scale(1.025);
+      }
     }
 
     /* Форма заявки */
@@ -1085,8 +1409,8 @@
     }
 
     .calc-badge-clear {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       border: 1px solid #bfdbfe;
       background: #ffffff;
@@ -1137,6 +1461,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       outline: none;
+      -webkit-appearance: none;
     }
 
     .form-field input::placeholder,
@@ -1145,9 +1470,11 @@
       font-weight: 400;
     }
 
-    .form-field input:hover,
-    .form-field textarea:hover {
-      border-color: #cbd5e1;
+    @media (hover: hover) {
+      .form-field input:hover,
+      .form-field textarea:hover {
+        border-color: #cbd5e1;
+      }
     }
 
     .form-field input:focus,
@@ -1176,9 +1503,9 @@
     }
 
     .consent-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
       accent-color: var(--accent);
       cursor: pointer;
       flex-shrink: 0;
@@ -1210,8 +1537,10 @@
       border-radius: 14px;
     }
 
-    .submit-btn:hover {
-      transform: translateY(-2px) scale(1.02);
+    @media (hover: hover) {
+      .submit-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
     }
 
     .submit-btn:disabled {
@@ -1298,6 +1627,62 @@
       color: var(--accent);
     }
 
+    /* Кнопка «Наверх» с кольцом прогресса */
+    #back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.9);
+      transition: opacity 0.3s ease,
+                  transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    #back-to-top::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), rgba(148, 163, 184, 0.22) 0);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      pointer-events: none;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (hover: hover) {
+      #back-to-top:hover {
+        background: var(--accent);
+        transform: translateY(-3px) scale(1.08);
+        box-shadow: 0 16px 30px -8px rgba(37, 99, 235, 0.45);
+      }
+    }
+
+    #back-to-top:active {
+      transform: scale(0.94);
+    }
+
     /* Модальные окна */
     .modal-backdrop {
       position: fixed;
@@ -1322,7 +1707,7 @@
       flex-direction: column;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
-      animation: modalIn 0.22s ease;
+      animation: modalIn 0.24s var(--ease-out);
     }
 
     .modal-box.modal-wide {
@@ -1332,6 +1717,21 @@
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(14px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0.4; transform: translateY(100%); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 10px auto 2px;
+      flex-shrink: 0;
     }
 
     .modal-header {
@@ -1349,8 +1749,8 @@
     }
 
     .modal-close {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       border: 1px solid var(--border);
       display: flex;
@@ -1358,6 +1758,7 @@
       justify-content: center;
       font-size: 18px;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .modal-close:hover {
@@ -1368,6 +1769,7 @@
     .modal-content {
       padding: 24px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       font-size: 14px;
       color: var(--text-muted);
     }
@@ -1377,13 +1779,13 @@
       margin: 16px 0 24px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .modal-features li {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       color: var(--text);
       font-weight: 500;
     }
@@ -1428,17 +1830,73 @@
       display: block;
     }
 
-    /* Карточки: подсветка за курсором на ПК */
-    .project-card:hover,
-    .service-card:hover,
-    .about-card:hover {
-      background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.07), transparent 45%);
+    /* ===== Локальное свечение строго внутри карточек и вкладок (только ПК) ===== */
+    .project-card,
+    .service-card,
+    .step-card,
+    .about-card,
+    .calc-box,
+    .contact-card,
+    .stack-item,
+    .calc-opt,
+    .filter-btn {
+      position: relative;
     }
 
-    /* Адаптация: Планшеты */
+    @media (hover: hover) and (pointer: fine) {
+      .project-card:hover,
+      .service-card:hover,
+      .step-card:hover,
+      .about-card:hover,
+      .calc-box:hover,
+      .contact-card:hover {
+        background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.085), transparent 52%);
+      }
+
+      .stack-item:hover,
+      .calc-opt:hover {
+        background-image: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.14), transparent 65%);
+      }
+
+      .project-card::before,
+      .service-card::before,
+      .step-card::before,
+      .about-card::before,
+      .calc-box::before,
+      .contact-card::before,
+      .stack-item::before,
+      .calc-opt::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        border-radius: inherit;
+        padding: 1.2px;
+        pointer-events: none;
+        background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.85), rgba(124, 58, 237, 0.35) 42%, transparent 72%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+
+      .project-card:hover::before,
+      .service-card:hover::before,
+      .step-card:hover::before,
+      .about-card:hover::before,
+      .calc-box:hover::before,
+      .contact-card:hover::before,
+      .stack-item:hover::before,
+      .calc-opt:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* ===== Адаптация: Планшеты ===== */
     @media (max-width: 980px) {
       section {
-        padding: 72px 0;
+        padding: 68px 0;
       }
 
       .hero-grid,
@@ -1453,20 +1911,34 @@
       .steps-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .float-chip {
+        display: none;
+      }
     }
 
-    /* Адаптация: Телефоны — чистая, воздушная вёрстка */
+    /* ===== Адаптация: Телефоны (глубокая оптимизация) ===== */
     @media (max-width: 720px) {
       section {
-        padding: 56px 0;
+        padding: 52px 0;
       }
 
       .container {
-        padding: 0 20px;
+        padding: 0 18px;
       }
 
       .header-inner {
-        height: 64px;
+        height: 60px;
+      }
+
+      .brand {
+        font-size: 15px;
+        gap: 10px;
+      }
+
+      .brand svg {
+        width: 32px;
+        height: 32px;
       }
 
       nav.desktop-nav,
@@ -1478,25 +1950,39 @@
         display: flex;
       }
 
-      /* Hero на телефоне: воздух + живая карточка кода */
+      /* Hero: сбалансированный первый экран */
       .hero {
-        padding: 32px 0 52px;
+        padding: 24px 0 42px;
+      }
+
+      .hero::before {
+        width: 320px;
+        height: 320px;
+        top: -120px;
+        right: -100px;
+      }
+
+      .hero::after {
+        width: 260px;
+        height: 260px;
+        bottom: -120px;
+        left: -100px;
       }
 
       .hero-grid {
-        gap: 28px;
+        gap: 24px;
       }
 
       .hero-badge {
         font-size: 12px;
         padding: 5px 12px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
 
       .hero h1 {
-        font-size: 32px;
-        line-height: 1.12;
-        margin-bottom: 14px;
+        font-size: clamp(29px, 8.2vw, 36px);
+        line-height: 1.1;
+        margin-bottom: 12px;
       }
 
       .hero-text-desktop {
@@ -1505,68 +1991,141 @@
 
       .hero-text-mobile {
         display: block;
-        font-size: 15px;
-        line-height: 1.6;
+        font-size: 14.5px;
+        line-height: 1.55;
         color: var(--text-muted);
-        margin-bottom: 24px;
+        margin-bottom: 20px;
       }
 
       .hero-buttons {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
-        margin-bottom: 0;
+        margin-bottom: 20px;
       }
 
       .hero-buttons .btn {
         width: 100%;
-        padding: 14px 18px;
-        font-size: 15px;
-        border-radius: 14px;
+        padding: 13px 10px;
+        font-size: 13.5px;
+        border-radius: 13px;
+        min-height: 46px;
       }
 
-      /* Компактная тёмная карточка кода на телефоне */
+      /* Статистика на телефоне: ровная 3-колоночная карточка */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 14px 10px;
+        border-top: none;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+      }
+
+      .hero-stat {
+        position: relative;
+      }
+
+      .hero-stat:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -4px;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background: var(--border);
+      }
+
+      .hero-stat b {
+        font-size: 15.5px;
+        margin-bottom: 2px;
+      }
+
+      .hero-stat span {
+        display: block;
+        font-size: 10.5px;
+        line-height: 1.3;
+      }
+
+      /* Карточка кода на телефоне */
       .code-card-wrap {
         display: block;
       }
 
       .code-card {
-        padding: 18px;
-        border-radius: 20px;
+        padding: 16px;
+        border-radius: 18px;
+        box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.24);
       }
 
       .code-header {
-        margin-bottom: 14px;
-        padding-bottom: 12px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
       }
 
       .code-body {
-        font-size: 12px;
-        line-height: 1.6;
+        font-size: 11.5px;
+        line-height: 1.62;
+      }
+
+      /* Бегущая строка */
+      .marquee {
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .marquee-item {
+        font-size: 11.5px;
+        gap: 20px;
+        padding-right: 20px;
+      }
+
+      /* Типографика секций */
+      .section-tag {
+        font-size: 11px;
+        margin-bottom: 8px;
       }
 
       .section-title {
-        font-size: 28px;
+        font-size: 26px;
+        margin-bottom: 10px;
       }
 
       .section-desc {
-        margin-bottom: 24px;
-        font-size: 15px;
+        margin-bottom: 22px;
+        font-size: 14.5px;
+        line-height: 1.55;
       }
 
-      /* Портфолио — свайп-лента с видимым краем следующей карточки */
+      /* Портфолио: плавный свайп с видимой следующей карточкой */
       .portfolio-top {
-        margin-bottom: 24px;
+        margin-bottom: 20px;
+        gap: 14px;
+      }
+
+      .filter-bar {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+        min-height: 38px;
       }
 
       .portfolio-grid {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        scroll-padding-left: 20px;
-        gap: 14px;
-        padding: 4px 20px 12px;
-        margin: 0 -20px;
+        scroll-padding-left: 18px;
+        gap: 12px;
+        padding: 4px 18px 12px;
+        margin: 0 -18px;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
       }
@@ -1579,29 +2138,46 @@
         min-width: 86%;
         scroll-snap-align: start;
         box-shadow: var(--shadow-sm);
+        border-radius: 20px;
       }
 
       .project-visual {
-        height: 170px;
+        height: 160px;
+        padding: 16px;
       }
 
       .project-body {
-        padding: 20px;
+        padding: 18px;
+      }
+
+      .project-body h3 {
+        font-size: 17px;
+      }
+
+      .project-body p {
+        font-size: 13.5px;
+        margin-bottom: 16px;
+      }
+
+      .project-actions .btn {
+        min-height: 42px;
+        font-size: 13px;
       }
 
       .carousel-controls {
         display: flex;
       }
 
-      /* Услуги — свайп-лента */
+      /* Услуги: свайп-лента равной высоты */
       .services-grid {
         display: flex;
+        align-items: stretch;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        scroll-padding-left: 20px;
-        gap: 14px;
-        padding: 4px 20px 12px;
-        margin: 0 -20px;
+        scroll-padding-left: 18px;
+        gap: 12px;
+        padding: 4px 18px 12px;
+        margin: 0 -18px;
         -webkit-overflow-scrolling: touch;
       }
 
@@ -1612,11 +2188,12 @@
       .service-card {
         min-width: 84%;
         scroll-snap-align: start;
-        padding: 24px;
+        padding: 22px;
+        border-radius: 20px;
         box-shadow: var(--shadow-sm);
       }
 
-      /* Этапы — удобные вкладки */
+      /* Этапы: iOS-вкладки */
       .steps-tabs-mobile {
         display: flex;
       }
@@ -1627,25 +2204,28 @@
 
       .step-card {
         display: none;
-        padding: 24px;
+        padding: 22px;
+        border-radius: 20px;
       }
 
       .step-card.mobile-active {
         display: block;
+        animation: tabFade 0.28s var(--ease-out);
       }
 
-      /* Обо мне — аккуратно и читаемо */
+      /* Обо мне */
       .about-grid {
-        gap: 20px;
+        gap: 16px;
       }
 
       .about-card {
-        padding: 22px;
+        padding: 20px;
+        border-radius: 20px;
       }
 
       .about-card p {
-        font-size: 14.5px;
-        line-height: 1.6;
+        font-size: 14px;
+        line-height: 1.58;
         margin-bottom: 12px;
       }
 
@@ -1654,61 +2234,142 @@
       }
 
       .stack-item {
-        padding: 14px;
+        padding: 13px;
         border-radius: 14px;
       }
 
       .stack-item-title {
-        font-size: 14px;
+        font-size: 13.5px;
+      }
+
+      .stack-item-sub {
+        font-size: 11.5px;
       }
 
       .stack-detail-box {
-        margin-top: 12px;
+        margin-top: 10px;
         padding: 14px;
-        font-size: 13.5px;
+        font-size: 13px;
+        border-radius: 14px;
       }
 
       /* Калькулятор */
       .calc-box {
-        padding: 22px;
-        gap: 24px;
+        padding: 20px;
+        gap: 22px;
+        border-radius: 20px;
+      }
+
+      .calc-options {
+        gap: 8px;
       }
 
       .calc-opt {
-        padding: 10px 14px;
+        padding: 10px 13px;
         font-size: 13.5px;
+        min-height: 42px;
       }
 
       .calc-summary {
-        padding: 20px;
+        padding: 18px;
+        border-radius: 16px;
       }
 
       .calc-total {
         font-size: 28px;
       }
 
+      .calc-summary .btn {
+        min-height: 48px;
+        font-size: 14.5px;
+      }
+
       /* Форма */
       .contact-card {
-        padding: 26px 20px;
+        padding: 24px 18px;
         border-radius: 22px;
       }
 
       .form-row {
         grid-template-columns: 1fr;
-        gap: 16px;
-        margin-bottom: 16px;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .form-field {
+        margin-bottom: 14px;
       }
 
       .form-field input,
       .form-field textarea {
         font-size: 16px;
-        padding: 14px 16px;
+        padding: 13px 15px;
+        border-radius: 13px;
+      }
+
+      .consent-row {
+        padding: 13px 14px;
+        margin: 16px 0 20px;
+      }
+
+      .submit-btn {
+        min-height: 50px;
+        font-size: 15px;
+      }
+
+      /* Модальные окна на телефоне — нативная нижняя шторка */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-box,
+      .modal-box.modal-wide {
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: 24px 24px 0 0;
+        animation: sheetIn 0.3s var(--ease-out);
+      }
+
+      .modal-handle {
+        display: block;
+      }
+
+      .modal-header {
+        padding: 12px 20px 16px;
+      }
+
+      .modal-content {
+        padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+      }
+
+      /* Подвал и кнопка Наверх */
+      footer {
+        padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
       }
 
       .footer-inner {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
+        gap: 10px;
+      }
+
+      #back-to-top {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    /* Очень узкие экраны (320px–355px) */
+    @media (max-width: 355px) {
+      .hero-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stat b {
+        font-size: 14px;
       }
     }
 
@@ -1752,28 +2413,29 @@
 
       <div class="header-actions">
         <a href="#contact" class="btn btn-primary">Обсудить проект</a>
-        <button class="burger-btn" id="burger-btn" aria-label="Открыть меню">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
+        <button class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </div>
 
     <div class="mobile-menu" id="mobile-menu">
-      <a href="#portfolio">Работы</a>
-      <a href="#services">Услуги</a>
-      <a href="#process">Этапы</a>
-      <a href="#about">Обо мне</a>
-      <a href="#calculator">Калькулятор</a>
-      <a href="#contact" style="color: var(--accent); font-weight: 700;">Обсудить проект →</a>
+      <div class="mobile-menu-inner">
+        <a href="#portfolio">Работы <span>→</span></a>
+        <a href="#services">Услуги <span>→</span></a>
+        <a href="#process">Этапы <span>→</span></a>
+        <a href="#about">Обо мне <span>→</span></a>
+        <a href="#calculator">Калькулятор <span>→</span></a>
+        <a href="#contact" class="mobile-menu-cta">Обсудить проект</a>
+      </div>
     </div>
   </header>
 
   <!-- Главный экран -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="reveal">
         <div class="hero-badge">
@@ -1791,9 +2453,16 @@
           <a href="#portfolio" class="btn btn-primary">Смотреть работы</a>
           <a href="#contact" class="btn btn-outline">Заказать сайт</a>
         </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>2–7 дней</b><span>от идеи до запуска</span></div>
+          <div class="hero-stat"><b>100 / 100</b><span>скорость загрузки</span></div>
+          <div class="hero-stat"><b>Mobile-first</b><span>адаптив под всё</span></div>
+        </div>
       </div>
 
       <div class="code-card-wrap reveal reveal-delay-1">
+        <div class="float-chip chip-a" aria-hidden="true"><i></i>Адаптив под все экраны</div>
+        <div class="float-chip chip-b" aria-hidden="true"><i></i>Чистый код без лишнего</div>
         <div class="code-card" id="interactive-code-card">
           <div class="code-header">
             <div class="code-dots">
@@ -1801,7 +2470,7 @@
             </div>
             <span class="code-file">studio.config.js</span>
           </div>
-          <div class="code-body"><span class="c-kw">const</span> <span class="c-prop">project</span> = {
+          <div class="code-body" id="code-body"><span class="c-kw">const</span> <span class="c-prop">project</span> = {
   <span class="c-prop">style</span>: <span class="c-str">'Студийный минимализм'</span>,
   <span class="c-prop">stack</span>: [<span class="c-str">'HTML'</span>, <span class="c-str">'CSS'</span>, <span class="c-str">'JS'</span>, <span class="c-str">'Tilda'</span>],
   <span class="c-prop">responsive</span>: <span class="c-val">true</span>,
@@ -1813,6 +2482,9 @@
       </div>
     </div>
   </section>
+
+  <!-- Бегущая строка -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span class="marquee-item">HTML5</span><span class="marquee-item">CSS3</span><span class="marquee-item">JavaScript</span><span class="marquee-item">Tilda</span><span class="marquee-item">Адаптив</span><span class="marquee-item">Быстрая загрузка</span><span class="marquee-item">Формы заявок</span><span class="marquee-item">Чистый дизайн</span><span class="marquee-item">HTML5</span><span class="marquee-item">CSS3</span><span class="marquee-item">JavaScript</span><span class="marquee-item">Tilda</span><span class="marquee-item">Адаптив</span><span class="marquee-item">Быстрая загрузка</span><span class="marquee-item">Формы заявок</span><span class="marquee-item">Чистый дизайн</span></div></div>
 
   <!-- Портфолио -->
   <section id="portfolio" class="section-soft">
@@ -2087,7 +2759,7 @@
       <div class="contact-card reveal">
         <span class="section-tag">06 / Связь</span>
         <h2 class="section-title">Обсудить проект</h2>
-        <p class="section-desc" style="margin-bottom: 28px;">
+        <p class="section-desc" style="margin-bottom: 24px;">
           Оставьте заявку — мы скоро получим её и свяжемся с вами в ближайшее время.
         </p>
 
@@ -2103,7 +2775,7 @@
           <div class="form-row">
             <div class="form-field">
               <label for="name">Ваше имя *</label>
-              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required />
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name" required />
             </div>
             <div class="form-field">
               <label for="contact-input">Телефон, почта или мессенджер *</label>
@@ -2154,20 +2826,28 @@
     </div>
   </footer>
 
+  <!-- Кнопка «Наверх» -->
+  <button type="button" id="back-to-top" aria-label="Наверх" title="Наверх">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
   <!-- Модальное окно: Подробнее о проекте -->
   <div class="modal-backdrop hidden" id="project-modal">
     <div class="modal-box">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div>
           <span class="project-cat" id="pm-cat" style="margin-bottom: 2px; display: block;"></span>
           <h3 id="pm-title"></h3>
         </div>
-        <button type="button" class="modal-close" id="pm-close">×</button>
+        <button type="button" class="modal-close" id="pm-close" aria-label="Закрыть">×</button>
       </div>
       <div class="modal-content">
         <p id="pm-desc"></p>
         <ul class="modal-features" id="pm-features"></ul>
-        <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="pm-url" style="width: 100%;">Открыть сайт ↗</a>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="pm-url" style="width: 100%; min-height: 46px;">Открыть сайт ↗</a>
       </div>
     </div>
   </div>
@@ -2175,9 +2855,10 @@
   <!-- Модальное окно: Политика конфиденциальности -->
   <div class="modal-backdrop hidden" id="policy-modal">
     <div class="modal-box modal-wide">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <h3>Политика конфиденциальности</h3>
-        <button type="button" class="modal-close" id="policy-close">×</button>
+        <button type="button" class="modal-close" id="policy-close" aria-label="Закрыть">×</button>
       </div>
       <div class="modal-content policy-text">
         <span class="policy-date">Редакция от 06.12.2026</span>
@@ -2244,47 +2925,203 @@
     /* Адрес российской облачной функции Yandex Cloud */
     const YANDEX_FUNCTION_URL = 'https://functions.yandexcloud.net/d4eb2omrbifh0j5egk4n';
 
-    /* Прогресс-бар прокрутки */
-    window.addEventListener('scroll', () => {
+    const prefersFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Прогресс-бар прокрутки, шапка и кнопка «Наверх» */
+    const progressBar = document.getElementById('scroll-progress');
+    const backToTopBtn = document.getElementById('back-to-top');
+    const headerEl = document.querySelector('header');
+    const navLinks = [...document.querySelectorAll('nav.desktop-nav a[href^="#"]')];
+
+    function handleScroll() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = percent + '%';
-    });
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
 
-    /* Интерактивный 3D-эффект «уворачивания» карточки кода от мышки */
-    const codeCard = document.getElementById('interactive-code-card');
-    if (codeCard) {
-      codeCard.addEventListener('mousemove', (e) => {
-        const rect = codeCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const normX = (x / rect.width) - 0.5;
-        const normY = (y / rect.height) - 0.5;
+      if (progressBar) {
+        progressBar.style.width = percent + '%';
+        progressBar.classList.toggle('on', scrollTop > 4);
+      }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('visible', scrollTop > 420);
+        backToTopBtn.style.setProperty('--p', percent.toFixed(1));
+      }
+      if (headerEl) {
+        headerEl.classList.toggle('scrolled', scrollTop > 8);
+      }
+      if (scrollTop < 200) {
+        navLinks.forEach(l => l.classList.remove('is-active'));
+      }
+    }
 
-        const rotateY = -normX * 16;
-        const rotateX = normY * 14;
-        const moveX = -normX * 16;
-        const moveY = -normY * 12;
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
-        codeCard.style.setProperty('--mx', `${x}px`);
-        codeCard.style.setProperty('--my', `${y}px`);
-        codeCard.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* Эффект живой печати кода в карточке Hero */
+    const codeBodyEl = document.getElementById('code-body');
+    if (codeBodyEl && !prefersReducedMotion) {
+      const codeSegments = [
+        { text: 'const', cls: 'c-kw' },
+        { text: ' ' },
+        { text: 'project', cls: 'c-prop' },
+        { text: ' = {\n  ' },
+        { text: 'style', cls: 'c-prop' },
+        { text: ': ' },
+        { text: "'Студийный минимализм'", cls: 'c-str' },
+        { text: ',\n  ' },
+        { text: 'stack', cls: 'c-prop' },
+        { text: ': [' },
+        { text: "'HTML'", cls: 'c-str' },
+        { text: ', ' },
+        { text: "'CSS'", cls: 'c-str' },
+        { text: ', ' },
+        { text: "'JS'", cls: 'c-str' },
+        { text: ', ' },
+        { text: "'Tilda'", cls: 'c-str' },
+        { text: '],\n  ' },
+        { text: 'responsive', cls: 'c-prop' },
+        { text: ': ' },
+        { text: 'true', cls: 'c-val' },
+        { text: ',\n  ' },
+        { text: 'speed', cls: 'c-prop' },
+        { text: ': ' },
+        { text: "'100 / 100'", cls: 'c-str' },
+        { text: ',\n  ' },
+        { text: '// От идеи до готовой ссылки', cls: 'c-com' },
+        { text: '\n  ' },
+        { text: 'launch', cls: 'c-prop' },
+        { text: ': () => ' },
+        { text: "'Готово к клиентам'", cls: 'c-str' },
+        { text: '\n};' }
+      ];
+
+      const fixedH = codeBodyEl.offsetHeight;
+      if (fixedH > 0) codeBodyEl.style.minHeight = fixedH + 'px';
+      codeBodyEl.innerHTML = '';
+
+      let segIdx = 0;
+      let charIdx = 0;
+      let currentNode = null;
+
+      function typeCodeChar() {
+        if (segIdx >= codeSegments.length) {
+          codeBodyEl.style.minHeight = '';
+          return;
+        }
+        const seg = codeSegments[segIdx];
+
+        if (charIdx === 0) {
+          if (seg.cls) {
+            currentNode = document.createElement('span');
+            currentNode.className = seg.cls;
+            codeBodyEl.appendChild(currentNode);
+          } else {
+            currentNode = document.createTextNode('');
+            codeBodyEl.appendChild(currentNode);
+          }
+        }
+
+        const ch = seg.text[charIdx++];
+        if (currentNode.nodeType === 3) {
+          currentNode.nodeValue += ch;
+        } else {
+          currentNode.textContent += ch;
+        }
+
+        if (charIdx >= seg.text.length) {
+          segIdx++;
+          charIdx = 0;
+        }
+
+        const delay = ch === '\n' ? 80 : 18;
+        setTimeout(typeCodeChar, delay);
+      }
+
+      setTimeout(typeCodeChar, 300);
+    }
+
+    /* Эффекты для устройств с мышью (ПК): магнитные кнопки, 3D-блок кода и локальное свечение в карточках/вкладках */
+    if (prefersFinePointer && !prefersReducedMotion) {
+      document.querySelectorAll('.btn-primary, .btn-accent, .btn-outline').forEach(btn => {
+        if (btn.classList.contains('submit-btn')) return;
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+          btn.style.transform = `translate3d(${dx}px, ${dy - 2}px, 0) scale(1.04)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
       });
 
-      codeCard.addEventListener('mouseleave', () => {
-        codeCard.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
-      });
+      const codeCard = document.getElementById('interactive-code-card');
+      if (codeCard) {
+        codeCard.addEventListener('mousemove', (e) => {
+          const rect = codeCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const normX = (x / rect.width) - 0.5;
+          const normY = (y / rect.height) - 0.5;
+
+          const rotateY = -normX * 16;
+          const rotateX = normY * 14;
+          const moveX = -normX * 16;
+          const moveY = -normY * 12;
+
+          codeCard.style.setProperty('--mx', `${x}px`);
+          codeCard.style.setProperty('--my', `${y}px`);
+          codeCard.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        codeCard.addEventListener('mouseleave', () => {
+          codeCard.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* Локальное свечение строго внутри карточек и вкладок (не на фоне сайта) */
+      const glowSelectors = '.project-card, .service-card, .step-card, .about-card, .calc-box, .contact-card, .stack-item, .calc-opt';
+      document.addEventListener('pointermove', (e) => {
+        const el = e.target.closest && e.target.closest(glowSelectors);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
     }
 
     /* Мобильное меню */
     const burgerBtn = document.getElementById('burger-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    burgerBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    burgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = mobileMenu.classList.toggle('open');
+      burgerBtn.classList.toggle('open', isOpen);
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
     });
+
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mobileMenu.classList.contains('open') && !headerEl.contains(e.target)) {
+        closeMobileMenu();
+      }
     });
 
     /* Плавное появление блоков при прокрутке */
@@ -2295,9 +3132,24 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* Подсветка активного пункта меню на ПК */
+    const byId = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(l => l.classList.remove('is-active'));
+        const link = byId.get(e.target.id);
+        if (link) link.classList.add('is-active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    byId.forEach((_, id) => {
+      const sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
 
     /* Интерактивный стек в блоке "Обо мне" */
     const stackItems = document.querySelectorAll('.stack-item');
@@ -2310,26 +3162,9 @@
       });
     });
 
-    /* Фильтры портфолио */
+    /* Фильтры и карусель портфолио */
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        projectCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-        updateCarouselUI();
-      });
-    });
-
-    /* Карусель портфолио на телефонах */
     const portfolioGrid = document.getElementById('portfolio-grid');
     const prevSlideBtn = document.getElementById('prev-slide');
     const nextSlideBtn = document.getElementById('next-slide');
@@ -2344,7 +3179,7 @@
       const visible = getVisibleCards();
       const total = visible.length || 1;
       const firstCard = visible[0];
-      const stepWidth = firstCard ? (firstCard.offsetWidth + 14) : (portfolioGrid.clientWidth || 1);
+      const stepWidth = firstCard ? (firstCard.offsetWidth + 12) : (portfolioGrid.clientWidth || 1);
       const index = Math.min(total - 1, Math.max(0, Math.round(portfolioGrid.scrollLeft / stepWidth)));
       carouselCounter.textContent = `${index + 1} / ${total}`;
       carouselDots.forEach((dot, i) => {
@@ -2353,13 +3188,30 @@
       });
     }
 
-    portfolioGrid.addEventListener('scroll', updateCarouselUI);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        portfolioGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        setTimeout(updateCarouselUI, 60);
+      });
+    });
+
+    portfolioGrid.addEventListener('scroll', updateCarouselUI, { passive: true });
     prevSlideBtn.addEventListener('click', () => {
-      const step = (getVisibleCards()[0]?.offsetWidth || portfolioGrid.clientWidth) + 14;
+      const step = (getVisibleCards()[0]?.offsetWidth || portfolioGrid.clientWidth) + 12;
       portfolioGrid.scrollBy({ left: -step, behavior: 'smooth' });
     });
     nextSlideBtn.addEventListener('click', () => {
-      const step = (getVisibleCards()[0]?.offsetWidth || portfolioGrid.clientWidth) + 14;
+      const step = (getVisibleCards()[0]?.offsetWidth || portfolioGrid.clientWidth) + 12;
       portfolioGrid.scrollBy({ left: step, behavior: 'smooth' });
     });
 
@@ -2399,6 +3251,9 @@
 
       calcTotalEl.textContent = `от ${total.toLocaleString('ru-RU')} ₽`;
       calcTimeEl.textContent = `Срок: ${days}`;
+      calcTotalEl.classList.remove('bump');
+      void calcTotalEl.offsetWidth;
+      calcTotalEl.classList.add('bump');
       return { text: parts.join(' + '), total };
     }
 
@@ -2583,53 +3438,14 @@
       if (e.target === policyModal) closePolicyModal();
     });
 
-    /* Закрытие модалок по Escape */
+    /* Закрытие модалок и меню по Escape */
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeProjectModal();
         closePolicyModal();
+        closeMobileMenu();
       }
     });
-
-    /* Полировка: шапка, подсветка меню, карточки, калькулятор */
-    (() => {
-      const header = document.querySelector('header');
-      const links = [...document.querySelectorAll('nav.desktop-nav a[href^="#"]')];
-      const onScroll = () => {
-        if (header) header.classList.toggle('scrolled', window.scrollY > 8);
-        if (window.scrollY < 200) links.forEach(l => l.classList.remove('is-active'));
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-      const spy = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          links.forEach(l => l.classList.remove('is-active'));
-          const link = byId.get(e.target.id);
-          if (link) link.classList.add('is-active');
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      byId.forEach((_, id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
-
-      document.addEventListener('pointermove', e => {
-        const card = e.target.closest && e.target.closest('.project-card, .service-card, .about-card');
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      }, { passive: true });
-
-      const total = document.getElementById('calc-total');
-      if (total) {
-        new MutationObserver(() => {
-          total.classList.remove('bump');
-          void total.offsetWidth;
-          total.classList.add('bump');
-        }).observe(total, { childList: true, characterData: true, subtree: true });
-      }
-    })();
   </script>
 </body>
 </html>
