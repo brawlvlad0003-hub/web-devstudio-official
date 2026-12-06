@@ -275,17 +275,23 @@
       margin-bottom: 40px;
     }
 
-    /* Анимации появления */
+    /* Плавные анимации появления при прокрутке */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(34px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
 
     /* Hero */
     .hero {
@@ -318,6 +324,12 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.05); }
     }
 
     .hero h1 {
@@ -366,7 +378,11 @@
       color: var(--text-muted);
     }
 
-    /* Карточка кода в Hero */
+    /* Интерактивная карточка кода в Hero (уворачивается от курсора) */
+    .code-card-wrap {
+      perspective: 1000px;
+    }
+
     .code-card {
       background: #0f172a;
       color: #e2e8f0;
@@ -376,6 +392,32 @@
       border: 1px solid #1e293b;
       position: relative;
       overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      will-change: transform;
+      cursor: default;
+    }
+
+    .code-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(96, 165, 250, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .code-card:hover::after {
+      opacity: 1;
+    }
+
+    .code-card:hover {
+      box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.32);
     }
 
     .code-header {
@@ -505,7 +547,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s ease;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .service-card:hover {
@@ -607,7 +652,10 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.25s ease;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .project-card:hover {
@@ -631,6 +679,11 @@
       width: 100%;
       height: 100%;
       max-width: 240px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-visual svg {
+      transform: scale(1.04);
     }
 
     .project-body {
@@ -1258,7 +1311,7 @@
       }
 
       .hero-text-desktop,
-      .code-card {
+      .code-card-wrap {
         display: none;
       }
 
@@ -1331,7 +1384,7 @@
         line-height: 1.45;
       }
 
-      /* Услуги — горизонтальный свайп с ровным отступом слева */
+      /* Услуги — горизонтальный свайп */
       .services-grid {
         display: flex;
         overflow-x: auto;
@@ -1353,7 +1406,7 @@
         padding: 20px;
       }
 
-      /* Портфолио — единое окно-карусель */
+      /* Портфолио — карусель */
       .portfolio-grid {
         display: flex;
         overflow-x: auto;
@@ -1492,14 +1545,15 @@
         </div>
       </div>
 
-      <div class="code-card reveal">
-        <div class="code-header">
-          <div class="code-dots">
-            <span></span><span></span><span></span>
+      <div class="code-card-wrap reveal reveal-delay-1">
+        <div class="code-card" id="interactive-code-card">
+          <div class="code-header">
+            <div class="code-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="code-file">studio.config.js</span>
           </div>
-          <span class="code-file">studio.config.js</span>
-        </div>
-        <div class="code-body"><span class="c-kw">const</span> <span class="c-prop">project</span> = {
+          <div class="code-body"><span class="c-kw">const</span> <span class="c-prop">project</span> = {
   <span class="c-prop">style</span>: <span class="c-str">'Студийный минимализм'</span>,
   <span class="c-prop">stack</span>: [<span class="c-str">'HTML'</span>, <span class="c-str">'CSS'</span>, <span class="c-str">'JS'</span>, <span class="c-str">'Tilda'</span>],
   <span class="c-prop">responsive</span>: <span class="c-val">true</span>,
@@ -1507,6 +1561,7 @@
   <span class="c-com">// От идеи до готовой ссылки</span>
   <span class="c-prop">launch</span>: () =&gt; <span class="c-str">'Готово к клиентам'</span>
 };</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1527,9 +1582,9 @@
         </div>
       </div>
 
-      <div class="portfolio-grid reveal" id="portfolio-grid">
+      <div class="portfolio-grid" id="portfolio-grid">
         <!-- Проект 1: Дом с нуля -->
-        <article class="project-card" data-category="business">
+        <article class="project-card reveal" data-category="business">
           <div class="project-visual">
             <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="20" y="20" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -1551,7 +1606,7 @@
         </article>
 
         <!-- Проект 2: Hair Studio -->
-        <article class="project-card" data-category="beauty">
+        <article class="project-card reveal reveal-delay-1" data-category="beauty">
           <div class="project-visual">
             <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="20" y="20" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -1572,7 +1627,7 @@
         </article>
 
         <!-- Проект 3: Ice Detailing -->
-        <article class="project-card" data-category="business">
+        <article class="project-card reveal reveal-delay-2" data-category="business">
           <div class="project-visual">
             <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="20" y="20" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -1617,12 +1672,12 @@
         <p class="section-desc">Лёгкие и понятные форматы сайтов — выбирайте то, что лучше всего подходит под вашу задачу.</p>
       </div>
 
-      <div class="services-grid reveal">
-        <div class="service-card">
+      <div class="services-grid">
+        <div class="service-card reveal">
           <div>
             <div class="service-icon">01</div>
             <h3>Сайт-визитка</h3>
-            <p>Компактная страница о вас или вашем бизнесе: услуги, преимущества и быстрая связь в мессенджерах.</p>
+            <p>Компактная страница о вас или вашем бизнесе: услуги, преимущества и удобная форма обратной связи.</p>
           </div>
           <div class="service-meta">
             <span>2–4 дня</span>
@@ -1630,11 +1685,11 @@
           </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card reveal reveal-delay-1">
           <div>
             <div class="service-icon">02</div>
             <h3>Лендинг на коде</h3>
-            <p>Полноценный одностраничный сайт на HTML/CSS/JS с анимациями, портфолио, калькулятором и заявками в Telegram.</p>
+            <p>Полноценный одностраничный сайт на HTML/CSS/JS с анимациями, портфолио, калькулятором и отправкой заявок на почту.</p>
           </div>
           <div class="service-meta">
             <span>4–7 дней</span>
@@ -1642,7 +1697,7 @@
           </div>
         </div>
 
-        <div class="service-card">
+        <div class="service-card reveal reveal-delay-2">
           <div>
             <div class="service-icon">03</div>
             <h3>Сайт на Tilda</h3>
@@ -1672,18 +1727,18 @@
         <button class="step-tab-btn" data-step="2">03 · Готово</button>
       </div>
 
-      <div class="steps-grid reveal">
-        <div class="step-card mobile-active" data-step-card="0">
+      <div class="steps-grid">
+        <div class="step-card mobile-active reveal" data-step-card="0">
           <div class="step-num">ЭТАП 01</div>
           <h3>Обсуждение с клиентом</h3>
           <p>Уточняем цели сайта, разбираем нужные блоки, стиль и примеры, которые вам нравятся.</p>
         </div>
-        <div class="step-card" data-step-card="1">
+        <div class="step-card reveal reveal-delay-1" data-step-card="1">
           <div class="step-num">ЭТАП 02</div>
           <h3>Макет и согласование</h3>
           <p>Собираю структуру и дизайн, отправляю вам на просмотр и при необходимости вношу правки.</p>
         </div>
-        <div class="step-card" data-step-card="2">
+        <div class="step-card reveal reveal-delay-2" data-step-card="2">
           <div class="step-num">ЭТАП 03</div>
           <h3>Готовый результат</h3>
           <p>Верстаю сайт, адаптирую под телефоны, подключаю заявки и помогаю опубликовать в интернете.</p>
@@ -1711,13 +1766,13 @@
           </p>
         </div>
 
-        <div class="reveal">
+        <div class="reveal reveal-delay-1">
           <div class="stack-grid" id="stack-grid">
             <button class="stack-item active" data-detail="Семантическая вёрстка HTML5 и современный CSS3: чистый код, быстрая загрузка и идеальное отображение на телефонах, планшетах и ПК.">
               <div class="stack-item-title">HTML5 &amp; CSS3</div>
               <div class="stack-item-sub">Адаптивная вёрстка</div>
             </button>
-            <button class="stack-item" data-detail="Живой интерфейс на JavaScript: плавные анимации, калькуляторы, модальные окна, фильтры и прямая отправка заявок в Telegram-бота.">
+            <button class="stack-item" data-detail="Живой интерфейс на JavaScript: плавные анимации, калькуляторы, модальные окна, фильтры и быстрая отправка заявок с сайта.">
               <div class="stack-item-title">JavaScript</div>
               <div class="stack-item-sub">Интерактив и логика</div>
             </button>
@@ -1725,9 +1780,9 @@
               <div class="stack-item-title">Tilda</div>
               <div class="stack-item-sub">Быстрый запуск</div>
             </button>
-            <button class="stack-item" data-detail="Базовые скрипты и автоматизация на Python, а также подключение Telegram-ботов для мгновенного приёма заявок с сайта.">
-              <div class="stack-item-title">Python &amp; Боты</div>
-              <div class="stack-item-sub">Скрипты и интеграции</div>
+            <button class="stack-item" data-detail="Облачные функции и скрипты на Python для надёжной и безопасной обработки заявок на российских серверах.">
+              <div class="stack-item-title">Python &amp; Облако</div>
+              <div class="stack-item-sub">Скрипты и обработка</div>
             </button>
           </div>
           <div class="stack-detail-box" id="stack-detail-box">
@@ -1747,7 +1802,7 @@
         <p class="section-desc">Выберите тип сайта и нужные дополнения — результат можно сразу перенести в заявку.</p>
       </div>
 
-      <div class="calc-box reveal">
+      <div class="calc-box reveal reveal-delay-1">
         <div>
           <div class="calc-group">
             <span class="calc-label">Тип сайта</span>
@@ -1762,7 +1817,7 @@
             <span class="calc-label">Дополнительно</span>
             <div class="calc-options" id="calc-addons">
               <button type="button" class="calc-opt" data-name="Анимации" data-price="1000">+ Анимации</button>
-              <button type="button" class="calc-opt" data-name="Заявки в Telegram" data-price="1500">+ Заявки в Telegram</button>
+              <button type="button" class="calc-opt" data-name="Форма заявок на почту" data-price="1500">+ Форма заявок на почту</button>
               <button type="button" class="calc-opt" data-name="Калькулятор" data-price="1500">+ Калькулятор</button>
             </div>
           </div>
@@ -1785,7 +1840,7 @@
         <span class="section-tag">06 / Связь</span>
         <h2 class="section-title">Обсудить проект</h2>
         <p class="section-desc" style="margin-bottom: 24px;">
-          Заявка моментально придёт мне в Telegram — отвечу в ближайшее время.
+          Оставьте заявку — мы скоро получим её и свяжемся с вами в ближайшее время.
         </p>
 
         <div class="calc-badge hidden" id="calc-badge">
@@ -1803,8 +1858,8 @@
               <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required />
             </div>
             <div class="form-field">
-              <label for="contact-input">Telegram / Телефон / Email *</label>
-              <input type="text" id="contact-input" name="contact" placeholder="@username или телефон" required />
+              <label for="contact-input">Телефон / Email / Мессенджер *</label>
+              <input type="text" id="contact-input" name="contact" placeholder="Телефон или почта для связи" required />
             </div>
           </div>
 
@@ -1824,12 +1879,12 @@
 
           <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
             <span class="spinner hidden" id="submit-spinner"></span>
-            <span id="submit-text">Отправить заявку в Telegram</span>
+            <span id="submit-text">Отправить заявку</span>
           </button>
 
           <div class="form-alert success hidden" id="form-success">
             <strong>Заявка отправлена!</strong><br />
-            Я получил её в Telegram и скоро свяжусь с вами.
+            Мы скоро получим вашу заявку и свяжемся с вами в ближайшее время.
           </div>
 
           <div class="form-alert error hidden" id="form-error">
@@ -1891,7 +1946,7 @@
         <p>Оператор обрабатывает исключительно те данные, которые Пользователь добровольно и осознанно вводит в форме обратной связи на сайте:</p>
         <ul>
           <li>имя (или псевдоним, указанный Пользователем для обращения);</li>
-          <li>контактные данные для обратной связи (имя пользователя в мессенджере Telegram, номер телефона или адрес электронной почты);</li>
+          <li>контактные данные для обратной связи (номер телефона, адрес электронной почты или иной указанный Пользователем контакт);</li>
           <li>текстовое описание задачи или проекта, указанное Пользователем;</li>
           <li>параметры предварительного расчёта, выбранные Пользователем в интерактивном калькуляторе сайта (при условии переноса их в форму заявки).</li>
         </ul>
@@ -1909,10 +1964,10 @@
 
         <h4>4. Порядок сбора, передачи, хранения и защиты данных</h4>
         <p>
-          Отправка данных из формы обратной связи осуществляется по защищённому протоколу HTTPS через российский облачный сервер (Yandex Cloud, дата-центры на территории Российской Федерации), где происходит первичная фиксация заявки в соответствии с требованиями 152-ФЗ, после чего уведомление передаётся Оператору в мессенджер Telegram для оперативной обратной связи.
+          Сбор, обработка и хранение персональных данных из формы обратной связи осуществляются по защищённому протоколу HTTPS исключительно на территории Российской Федерации — через российский облачный сервис (Yandex Cloud, дата-центры в РФ) с последующим направлением уведомления на рабочую электронную почту Оператора в сервисе Яндекс Почта. Трансграничная передача персональных данных не осуществляется.
         </p>
         <p>
-          Оператор не продаёт, не обменивает и не передаёт персональные данные Пользователей третьим лицам, за исключением случаев, прямо предусмотренных действующим законодательством Российской Федерации, а также технической передачи сообщения через инфраструктуру облачного сервиса и мессенджера Telegram в рамках работы формы обратной связи.
+          Оператор не продаёт, не обменивает и не передаёт персональные данные Пользователей третьим лицам, за исключением случаев, прямо предусмотренных действующим законодательством Российской Федерации, а также технической передачи сообщения в рамках инфраструктуры российских облачных и почтовых сервисов Яндекса.
         </p>
         <p>
           Сайт не использует сторонние рекламные трекеры и не осуществляет скрытый сбор персональных данных без ведома Пользователя. Персональные данные хранятся не дольше, чем этого требуют цели их обработки (до завершения переписки по проекту или до момента отзыва согласия Пользователем).
@@ -1935,7 +1990,7 @@
   </div>
 
   <script>
-    /* Адрес российской облачной функции Yandex Cloud (токен спрятан на сервере) */
+    /* Адрес российской облачной функции Yandex Cloud */
     const YANDEX_FUNCTION_URL = 'https://functions.yandexcloud.net/d4eb2omrbifh0j5egk4n';
 
     /* Прогресс-бар прокрутки */
@@ -1945,6 +2000,31 @@
       const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       document.getElementById('scroll-progress').style.width = percent + '%';
     });
+
+    /* Интерактивный 3D-эффект «уворачивания» карточки кода от мышки */
+    const codeCard = document.getElementById('interactive-code-card');
+    if (codeCard) {
+      codeCard.addEventListener('mousemove', (e) => {
+        const rect = codeCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const normX = (x / rect.width) - 0.5;   // от -0.5 до 0.5
+        const normY = (y / rect.height) - 0.5;
+
+        const rotateY = -normX * 16;            // наклон от курсора
+        const rotateX = normY * 14;
+        const moveX = -normX * 16;              // лёгкий сдвиг «уворачивания»
+        const moveY = -normY * 12;
+
+        codeCard.style.setProperty('--mx', `${x}px`);
+        codeCard.style.setProperty('--my', `${y}px`);
+        codeCard.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      codeCard.addEventListener('mouseleave', () => {
+        codeCard.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
+      });
+    }
 
     /* Мобильное меню */
     const burgerBtn = document.getElementById('burger-btn');
@@ -1956,14 +2036,15 @@
       link.addEventListener('click', () => mobileMenu.classList.remove('open'));
     });
 
-    /* Анимация появления при прокрутке */
+    /* Плавное появление блоков при прокрутке */
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
@@ -2043,7 +2124,7 @@
     });
 
     /* Калькулятор */
-    let selectedSummaryForTelegram = '';
+    let selectedSummary = '';
     const calcTypeBtns = document.querySelectorAll('#calc-type .calc-opt');
     const calcAddonBtns = document.querySelectorAll('#calc-addons .calc-opt');
     const calcTotalEl = document.getElementById('calc-total');
@@ -2084,14 +2165,14 @@
 
     document.getElementById('apply-calc-btn').addEventListener('click', () => {
       const res = recalculate();
-      selectedSummaryForTelegram = `${res.text} (от ${res.total.toLocaleString('ru-RU')} ₽)`;
-      document.getElementById('calc-badge-val').textContent = selectedSummaryForTelegram;
+      selectedSummary = `${res.text} (от ${res.total.toLocaleString('ru-RU')} ₽)`;
+      document.getElementById('calc-badge-val').textContent = selectedSummary;
       document.getElementById('calc-badge').classList.remove('hidden');
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
     document.getElementById('calc-badge-clear').addEventListener('click', () => {
-      selectedSummaryForTelegram = '';
+      selectedSummary = '';
       document.getElementById('calc-badge').classList.add('hidden');
     });
 
@@ -2118,7 +2199,7 @@
       const name = document.getElementById('name').value.trim();
       const contact = document.getElementById('contact-input').value.trim();
       const message = document.getElementById('message').value.trim() || 'Не указано';
-      const calcInfo = selectedSummaryForTelegram || 'Не выбран';
+      const calcInfo = selectedSummary || 'Не выбран';
 
       submitBtn.disabled = true;
       submitSpinner.classList.remove('hidden');
@@ -2131,10 +2212,10 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            '👤 Имя': name,
-            '📱 Контакт': contact,
-            '🧮 Калькулятор': calcInfo,
-            '💬 Задача': message
+            'Имя': name,
+            'Контакт': contact,
+            'Калькулятор': calcInfo,
+            'Задача': message
           })
         });
 
@@ -2143,7 +2224,7 @@
         if (response.ok && data.ok) {
           formSuccess.classList.remove('hidden');
           contactForm.reset();
-          selectedSummaryForTelegram = '';
+          selectedSummary = '';
           document.getElementById('calc-badge').classList.add('hidden');
         } else {
           throw new Error(data.error || 'Ошибка сервера');
@@ -2154,7 +2235,7 @@
       } finally {
         submitBtn.disabled = false;
         submitSpinner.classList.add('hidden');
-        submitText.textContent = 'Отправить заявку в Telegram';
+        submitText.textContent = 'Отправить заявку';
       }
     });
 
