@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Web Development — Создание сайтов</title>
-<meta name="description" content="Создаю быстрые и современные сайты на коде и Tilda — от идеи до запуска за 2–7 дней. Адаптация под смартфоны, чистый дизайн и честные цены. Заходите посмотреть работы!" />
+  <meta name="description" content="Создаю быстрые и современные сайты на коде и Tilda — от идеи до запуска за 2–7 дней. Адаптация под смартфоны, чистый дизайн и честные цены. Заходите посмотреть работы!" />
   <meta property="og:title" content="Web Development — Создание сайтов на коде и Tilda" />
   <meta property="og:description" content="Современные сайты-визитки и лендинги в стиле минимализм. Быстрая загрузка, адаптив под телефоны и расчёт бюджета прямо на сайте." />
   <meta property="og:type" content="website" />
@@ -383,7 +383,7 @@
       color: var(--text-muted);
     }
 
-    /* Интерактивная карточка кода в Hero (уворачивается от курсора) */
+    /* Интерактивная карточка кода в Hero */
     .code-card-wrap {
       perspective: 1000px;
     }
@@ -859,10 +859,8 @@
 
     .calc-label {
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: #334155;
       margin-bottom: 12px;
       display: block;
     }
@@ -925,9 +923,9 @@
       width: 100%;
     }
 
-    /* Форма заявки */
+    /* Форма заявки — мягкий, аккуратный дизайн */
     .contact-card {
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -945,16 +943,14 @@
       border-radius: 14px;
       background: var(--accent-soft);
       border: 1px solid #bfdbfe;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .calc-badge-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      margin-bottom: 2px;
     }
 
     .calc-badge-val {
@@ -980,49 +976,66 @@
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
     .form-field {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-row .form-field {
+      margin-bottom: 0;
     }
 
     .form-field label {
       display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #334155;
       margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
 
     .form-field input,
     .form-field textarea {
       width: 100%;
       padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      border: 1px solid #dbe2ea;
       font-family: inherit;
       font-size: 15px;
+      font-weight: 400;
       color: var(--text);
-      background: var(--bg-soft);
-      transition: all 0.2s;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       outline: none;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .form-field input:hover,
+    .form-field textarea:hover {
+      border-color: #cbd5e1;
     }
 
     .form-field input:focus,
     .form-field textarea:focus {
       background: #ffffff;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
     }
 
     .form-field textarea {
-      min-height: 110px;
+      min-height: 116px;
       resize: vertical;
+      line-height: 1.55;
     }
 
     /* Чекбокс согласия */
@@ -1030,9 +1043,9 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      margin: 18px 0 22px;
+      margin: 20px 0 24px;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
     }
@@ -1055,7 +1068,7 @@
 
     .consent-link {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: underline;
       text-underline-offset: 2px;
     }
@@ -1068,6 +1081,7 @@
       width: 100%;
       padding: 15px 24px;
       font-size: 15px;
+      font-weight: 600;
       border-radius: 14px;
     }
 
@@ -1093,7 +1107,7 @@
     .form-alert {
       margin-top: 16px;
       padding: 14px 18px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 14px;
       line-height: 1.5;
     }
@@ -1280,6 +1294,10 @@
 
     /* Адаптация: Планшеты */
     @media (max-width: 980px) {
+      section {
+        padding: 72px 0;
+      }
+
       .hero-grid,
       .about-grid,
       .calc-box {
@@ -1287,7 +1305,8 @@
       }
 
       .services-grid,
-      .portfolio-grid {
+      .portfolio-grid,
+      .steps-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -1458,13 +1477,18 @@
       }
 
       .contact-card {
-        padding: 24px 18px;
+        padding: 26px 18px;
       }
 
       .form-row {
         grid-template-columns: 1fr;
-        gap: 0;
-        margin-bottom: 0;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .form-field input,
+      .form-field textarea {
+        font-size: 16px;
       }
 
       .footer-inner {
@@ -1844,13 +1868,13 @@
       <div class="contact-card reveal">
         <span class="section-tag">06 / Связь</span>
         <h2 class="section-title">Обсудить проект</h2>
-        <p class="section-desc" style="margin-bottom: 24px;">
+        <p class="section-desc" style="margin-bottom: 28px;">
           Оставьте заявку — мы скоро получим её и свяжемся с вами в ближайшее время.
         </p>
 
         <div class="calc-badge hidden" id="calc-badge">
           <div>
-            <div class="calc-badge-label">Выбрано в калькуляторе:</div>
+            <div class="calc-badge-label">Выбрано в калькуляторе</div>
             <div class="calc-badge-val" id="calc-badge-val"></div>
           </div>
           <button type="button" class="calc-badge-clear" id="calc-badge-clear" title="Убрать">×</button>
@@ -1863,8 +1887,8 @@
               <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required />
             </div>
             <div class="form-field">
-              <label for="contact-input">Телефон / Email / Мессенджер *</label>
-              <input type="text" id="contact-input" name="contact" placeholder="Телефон или почта для связи" required />
+              <label for="contact-input">Телефон, почта или мессенджер *</label>
+              <input type="text" id="contact-input" name="contact" placeholder="Куда вам ответить" required />
             </div>
           </div>
 
@@ -1978,13 +2002,16 @@
           Сайт не использует сторонние рекламные трекеры и не осуществляет скрытый сбор персональных данных без ведома Пользователя. Персональные данные хранятся не дольше, чем этого требуют цели их обработки (до завершения переписки по проекту или до момента отзыва согласия Пользователем).
         </p>
 
-        <h4>5. Права Пользователя</h4>
+        <h4>5. Права Пользователя и контакты Оператора</h4>
         <p>Пользователь имеет право в любой момент:</p>
         <ul>
           <li>получить информацию, касающуюся обработки его персональных данных;</li>
           <li>потребовать уточнения, блокирования или полного удаления (уничтожения) своих персональных данных;</li>
-          <li>отозвать ранее данное согласие на обработку персональных данных, направив соответствующее уведомление Оператору через контакт, указанный при обратной связи.</li>
+          <li>отозвать ранее данное согласие на обработку персональных данных.</li>
         </ul>
+        <p>
+          Для реализации указанных прав или по любым вопросам, связанным с обработкой персональных данных, Пользователь может направить обращение Оператору на электронную почту <strong>webdev.leads@yandex.ru</strong>.
+        </p>
 
         <h4>6. Заключительные положения</h4>
         <p>
@@ -2013,12 +2040,12 @@
         const rect = codeCard.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const normX = (x / rect.width) - 0.5;   // от -0.5 до 0.5
+        const normX = (x / rect.width) - 0.5;
         const normY = (y / rect.height) - 0.5;
 
-        const rotateY = -normX * 16;            // наклон от курсора
+        const rotateY = -normX * 16;
         const rotateX = normY * 14;
-        const moveX = -normX * 16;              // лёгкий сдвиг «уворачивания»
+        const moveX = -normX * 16;
         const moveY = -normY * 12;
 
         codeCard.style.setProperty('--mx', `${x}px`);
@@ -2181,7 +2208,7 @@
       document.getElementById('calc-badge').classList.add('hidden');
     });
 
-    /* Отправка формы через российскую функцию Yandex Cloud */
+    /* Отправка формы через российскую функцию Yandex Cloud + антиспам */
     const contactForm = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
     const submitSpinner = document.getElementById('submit-spinner');
@@ -2197,6 +2224,25 @@
 
       if (!privacyConsent.checked) {
         formError.innerHTML = '<strong>Подтвердите согласие</strong><br>Пожалуйста, поставьте галочку согласия на обработку персональных данных.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      /* Антиспам: не более 3 заявок за 60 минут с одного устройства */
+      const LIMIT_COUNT = 3;
+      const LIMIT_MINUTES = 60;
+      const now = Date.now();
+      let recent = [];
+      try {
+        recent = JSON.parse(localStorage.getItem('lead_timestamps') || '[]')
+          .filter(t => now - t < LIMIT_MINUTES * 60 * 1000);
+      } catch (_) {
+        recent = [];
+      }
+
+      if (recent.length >= LIMIT_COUNT) {
+        const waitMin = Math.max(1, Math.ceil((LIMIT_MINUTES * 60 * 1000 - (now - recent[0])) / 60000));
+        formError.innerHTML = `<strong>Слишком много заявок</strong><br>Вы уже отправили 3 заявки. Попробуйте снова через ${waitMin} мин.`;
         formError.classList.remove('hidden');
         return;
       }
@@ -2227,6 +2273,11 @@
         const data = await response.json();
 
         if (response.ok && data.ok) {
+          recent.push(Date.now());
+          try {
+            localStorage.setItem('lead_timestamps', JSON.stringify(recent));
+          } catch (_) {}
+
           formSuccess.classList.remove('hidden');
           contactForm.reset();
           selectedSummary = '';
